@@ -1,6 +1,6 @@
 # Webpack 5 Modern Starter Template
 
-Template di partenza leggero e ottimizzato per progetti JavaScript moderni, basato su Webpack 5 nativo (senza Babel) con separazione degli ambienti di sviluppo e produzione.
+Template di partenza leggero e ottimizzato per progetti JavaScript moderni, basato su Webpack 5 nativo (senza Babel) con separazione degli ambienti di sviluppo e produzione e deploy automatico su GitHub Pages.
 
 ## Struttura del progetto
 
@@ -14,7 +14,7 @@ Template di partenza leggero e ottimizzato per progetti JavaScript moderni, basa
 │   └── index.js           # Entry point JavaScript
 ├── .gitignore
 ├── package.json
-├── webpack.common.js      # Configurazione condivisa e cache su disco
+├── webpack.common.js      # Configurazione condivisa, html-loader e cache su disco
 ├── webpack.dev.js         # Server di sviluppo con Hot Reload
 └── webpack.prod.js        # Build ottimizzata (minificazione, code splitting, CSS estratto)
 ```
@@ -35,13 +35,27 @@ Template di partenza leggero e ottimizzato per progetti JavaScript moderni, basa
 ## Comandi disponibili
 
 - **`npm run dev`**: avvia il server di sviluppo locale su `http://localhost:8080` con Hot Reload attivo.
+
 - **`npm run build`**: compila, ottimizza e minifica il progetto nella cartella `dist/` per la pubblicazione online.
+
 - **`npm run preview`**: avvia un server locale sulla cartella `dist/` per testare la build di produzione prima di pubblicarla.
+
+- **`npm run deploy`**: compila il progetto in produzione e pubblica automaticamente il contenuto di `dist/` sul branch `gh-pages`.
+
+## Pubblicazione su GitHub Pages
+
+1. Esegui `npm run deploy` dal terminale per generare e caricare la build sul branch `gh-pages`.
+2. Vai nelle impostazioni del repository su GitHub (**Settings** -> **Pages**).
+3. Sotto la sezione **Branch**, seleziona **`gh-pages`** (cartella `/ (root)`) e clicca su **Save**.
 
 ## Ottimizzazioni incluse
 
 - **ES Modules nativi:** supporto completo a `import` / `export`.
+
 - **Filesystem Cache:** build incrementali ultra-rapide salvate in `node_modules/.cache`.
-- **Asset Modules:** gestione nativa di immagini e font (incorporamento automatico in base64 sotto gli 8 KB).
-- **Estrazione e minificazione CSS:** tramite `MiniCssExtractPlugin` e `CssMinimizerPlugin`.
+
+- **HTML & Asset Modules:** gestione automatica di immagini e font sia in HTML (`html-loader`) che in JS/CSS (incorporamento in base64 sotto gli 8 KB).
+
+- **Estrazione e minificazione CSS:** tramite `MiniCssExtractPlugin` e `CssMinimizerPlugin`, con risoluzione relativa dei percorsi compatibile con GitHub Pages.
+
 - **Ottimizzazione JS:** rimozione automatica dei `console.log`, Tree Shaking e separazione dei pacchetti `vendors` per massimizzare la cache del browser.

@@ -12,6 +12,7 @@ export default {
     chunkFilename: "js/[name].[contenthash].chunk.js",
     path: path.resolve(__dirname, "dist"),
     assetModuleFilename: "assets/[name].[hash][ext][query]",
+    publicPath: "auto",
     clean: true,
   },
   cache: {
@@ -30,11 +31,15 @@ export default {
   module: {
     rules: [
       {
+        test: /\.html$/i,
+        loader: "html-loader",
+      },
+      {
         test: /\.(png|svg|jpg|jpeg|gif|webp|avif|woff2?)$/i,
         type: "asset",
         parser: {
           dataUrlCondition: {
-            maxSize: 8 * 1024, // Inline fino a 8 KB
+            maxSize: 8 * 1024,
           },
         },
       },
