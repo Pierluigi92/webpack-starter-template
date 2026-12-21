@@ -1,6 +1,6 @@
 # Webpack 5 Modern Starter Template
 
-Template di partenza leggero e ottimizzato per progetti JavaScript moderni, basato su Webpack 5 nativo (senza Babel) con separazione degli ambienti di sviluppo e produzione e deploy automatico su GitHub Pages.
+Template di partenza leggero e ottimizzato per progetti JavaScript moderni, basato su Webpack 5 nativo (senza Babel) con separazione degli ambienti di sviluppo e produzione, formattazione automatica con Prettier e deploy automatico su GitHub Pages.
 
 ## Struttura del progetto
 
@@ -13,6 +13,8 @@ Template di partenza leggero e ottimizzato per progetti JavaScript moderni, basa
 │   ├── index.html         # Template HTML principale
 │   └── index.js           # Entry point JavaScript
 ├── .gitignore
+├── .prettierignore        # File e cartelle esclusi dalla formattazione
+├── .prettierrc            # Regole di stile per Prettier
 ├── package.json
 ├── webpack.common.js      # Configurazione condivisa, html-loader e cache su disco
 ├── webpack.dev.js         # Server di sviluppo con Hot Reload
@@ -42,6 +44,10 @@ Template di partenza leggero e ottimizzato per progetti JavaScript moderni, basa
 
 - **`npm run deploy`**: compila il progetto in produzione e pubblica automaticamente il contenuto di `dist/` sul branch `gh-pages`.
 
+- **`npm run format`**: formatta automaticamente tutti i file del progetto usando Prettier.
+
+- **`npm run format:check`**: verifica che tutti i file rispettino le regole di formattazione senza modificarli.
+
 ## Pubblicazione su GitHub Pages
 
 1. Esegui `npm run deploy` dal terminale per generare e caricare la build sul branch `gh-pages`.
@@ -53,6 +59,8 @@ Template di partenza leggero e ottimizzato per progetti JavaScript moderni, basa
 - **ES Modules nativi:** supporto completo a `import` / `export`.
 
 - **Filesystem Cache:** build incrementali ultra-rapide salvate in `node_modules/.cache`.
+
+- **Code Formatting:** formattazione coerente tramite Prettier locale (integrato automaticamente con l'estensione VS Code).
 
 - **HTML & Asset Modules:** gestione automatica di immagini e font sia in HTML (`html-loader`) che in JS/CSS (incorporamento in base64 sotto gli 8 KB).
 

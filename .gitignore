@@ -22,5 +22,4 @@ yarn-error.log*
 # Sistema operativo ed editor
 .DS_Store
 Thumbs.db
-.vscode/
 .idea/
