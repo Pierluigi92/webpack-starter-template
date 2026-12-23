@@ -1,6 +1,6 @@
 # Webpack 5 Modern Starter Template
 
-Template di partenza leggero e ottimizzato per progetti JavaScript moderni, basato su Webpack 5 nativo (senza Babel) con separazione degli ambienti di sviluppo e produzione, formattazione automatica con Prettier e deploy automatico su GitHub Pages.
+Template di partenza leggero e ottimizzato per progetti JavaScript moderni, basato su Webpack 5 nativo (senza Babel) con separazione degli ambienti di sviluppo e produzione, formattazione automatica con Prettier, analisi del codice con ESLint e deploy automatico su GitHub Pages.
 
 ## Struttura del progetto
 
@@ -15,6 +15,7 @@ Template di partenza leggero e ottimizzato per progetti JavaScript moderni, basa
 ├── .gitignore
 ├── .prettierignore        # File e cartelle esclusi dalla formattazione
 ├── .prettierrc            # Regole di stile per Prettier
+├── eslint.config.js       # Configurazione e regole per ESLint
 ├── package.json
 ├── webpack.common.js      # Configurazione condivisa, html-loader e cache su disco
 ├── webpack.dev.js         # Server di sviluppo con Hot Reload
@@ -44,6 +45,8 @@ Template di partenza leggero e ottimizzato per progetti JavaScript moderni, basa
 
 - **`npm run deploy`**: compila il progetto in produzione e pubblica automaticamente il contenuto di `dist/` sul branch `gh-pages`.
 
+- **`npm run lint`**: analizza i file JavaScript con ESLint per individuare eventuali errori o cattive pratiche.
+
 - **`npm run format`**: formatta automaticamente tutti i file del progetto usando Prettier.
 
 - **`npm run format:check`**: verifica che tutti i file rispettino le regole di formattazione senza modificarli.
@@ -60,7 +63,7 @@ Template di partenza leggero e ottimizzato per progetti JavaScript moderni, basa
 
 - **Filesystem Cache:** build incrementali ultra-rapide salvate in `node_modules/.cache`.
 
-- **Code Formatting:** formattazione coerente tramite Prettier locale (integrato automaticamente con l'estensione VS Code).
+- **Code Quality & Formatting:** controllo errori con ESLint e formattazione coerente tramite Prettier locale (integrati automaticamente con le estensioni VS Code).
 
 - **HTML & Asset Modules:** gestione automatica di immagini e font sia in HTML (`html-loader`) che in JS/CSS (incorporamento in base64 sotto gli 8 KB).
 
